@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: multi-nginx-service
+spec:
+  selector:
+    app: multi-nginx
+  ports:
+    - name: http-80
+      protocol: TCP
+      port: 80
+      targetPort: 80
+    - name: http-50
+      protocol: TCP
+      port: 50
+      targetPort: 50
+  type: ClusterIP
